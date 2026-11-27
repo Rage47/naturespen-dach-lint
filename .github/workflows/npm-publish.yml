@@ -2,12 +2,9 @@ name: Publish 5 CLI Packages to npm
 
 on:
   workflow_dispatch:
-  release:
-    types: [published]
 
 jobs:
   publish-npm:
-    if: ${{ secrets.NPM_TOKEN != '' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -29,6 +26,10 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "ERROR: Add NPM_TOKEN under Settings -> Secrets and variables -> Actions first."
+            exit 1
+          fi
           for pkg in impressum-check din5008-lint german-lix-cli dach-checkout-lint hreflang-serp-lint; do
             NAME=$(node -p "require('./packages/$pkg/package.json').name")
             VER=$(node -p "require('./packages/$pkg/package.json').version")
