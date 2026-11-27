@@ -1,0 +1,30 @@
+name: 'Impressum Check (§ 5 DDG & DSGVO)'
+description: 'Zero-dependency German § 5 DDG Impressum, Datenschutz & cookie-banner compliance checker.'
+author: 'Alex Rotar (NaturesPen)'
+inputs:
+  targets:
+    description: 'Space-separated live URLs or local HTML paths to check.'
+    required: true
+  strict:
+    description: 'Fail on warnings too ("true" | "false").'
+    required: false
+    default: 'true'
+  details:
+    description: 'Enforce email/address/§ 5 DDG checks on all targets.'
+    required: false
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run impressum-check
+      shell: bash
+      env:
+        INPUT_TARGETS: ${{ inputs.targets }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_DETAILS: ${{ inputs.details }}
+      run: |
+        FLAGS=()
+        if [ "$INPUT_STRICT" = "true" ]; then FLAGS+=(--strict); fi
+        if [ "$INPUT_DETAILS" = "true" ]; then FLAGS+=(--details); fi
+        # shellcheck disable=SC2086
+        node "${{ github.action_path }}/bin/impressum-check.js" $INPUT_TARGETS "${FLAGS[@]}"

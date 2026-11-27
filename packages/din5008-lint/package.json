@@ -1,0 +1,36 @@
+{
+  "name": "din5008-lint",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": "./bin/din5008-lint.js",
+  "description": "Zero-dependency CLI linter and auto-fixer for German DIN 5008 business typography spacing, Euro placement, units, abbreviations, and typographic quotes.",
+  "bin": {
+    "din5008-lint": "./bin/din5008-lint.js"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "action.yml"
+  ],
+  "keywords": [
+    "din-5008",
+    "german",
+    "localization",
+    "lqa",
+    "i18n",
+    "typography",
+    "cli",
+    "dach"
+  ],
+  "homepage": "https://www.naturespen.com/tools/din-5008-checker",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rage47/naturespen-dach-lint.git",
+    "directory": "packages/din5008-lint"
+  },
+  "author": "Alex Rotar <alex@naturespen.com> (https://www.naturespen.com)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

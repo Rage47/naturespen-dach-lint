@@ -1,0 +1,38 @@
+{
+  "name": "dach-checkout-lint",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": "./bin/dach-checkout-lint.js",
+  "description": "Zero-dependency German e-commerce & SaaS localization linter checking § 312j BGB buy buttons, PAngV VAT/shipping notes, Sie/Du register drift, Denglisch calques, and Swiss de-CH ß/ss conversion.",
+  "bin": {
+    "dach-checkout-lint": "./bin/dach-checkout-lint.js"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "action.yml"
+  ],
+  "keywords": [
+    "dach",
+    "shopify",
+    "german",
+    "pangv",
+    "312j-bgb",
+    "swiss-german",
+    "sie-du",
+    "localization",
+    "lqa",
+    "cli"
+  ],
+  "homepage": "https://www.naturespen.com/tools/shopify-german-checkout-qa",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rage47/naturespen-dach-lint.git",
+    "directory": "packages/dach-checkout-lint"
+  },
+  "author": "Alex Rotar <alex@naturespen.com> (https://www.naturespen.com)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

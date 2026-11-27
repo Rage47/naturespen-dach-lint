@@ -1,0 +1,41 @@
+name: Publish 5 CLI Packages to npm
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+jobs:
+  publish-npm:
+    if: ${{ secrets.NPM_TOKEN != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 with npmjs.org auth
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Verify all 5 packages & 6 composite Actions
+        run: node scripts/test-packages-and-actions.mjs
+
+      - name: Publish packages to npm (idempotent if version exists)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          for pkg in impressum-check din5008-lint german-lix-cli dach-checkout-lint hreflang-serp-lint; do
+            NAME=$(node -p "require('./packages/$pkg/package.json').name")
+            VER=$(node -p "require('./packages/$pkg/package.json').version")
+            if npm view "${NAME}@${VER}" version >/dev/null 2>&1; then
+              echo "Skipping ${NAME}@${VER} (already published)"
+            else
+              echo "Publishing ${NAME}@${VER}..."
+              (cd "packages/$pkg" && npm publish --provenance --access public)
+            fi
+          done

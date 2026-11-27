@@ -1,0 +1,39 @@
+name: 'German Impressum & DSGVO Check (§ 5 DDG)'
+description: 'Zero-dependency open-source GitHub Action checking German Impressum (§ 5 DDG), Datenschutz (DSGVO), outdated § 5 TMG, and English cookie leaks.'
+author: 'Alex Rotar (NaturesPen)'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  targets:
+    description: 'Space-separated live URLs or local HTML file/folder paths to audit (e.g. "https://example.com/de https://example.com/impressum").'
+    required: true
+  strict:
+    description: 'Set to "true" to fail CI on warnings (outdated § 5 TMG, English cookie-banner leaks) as well as missing Impressum/Datenschutz links.'
+    required: false
+    default: 'true'
+  details:
+    description: 'Set to "true" to enforce Impressum provider contact checks (email, postal address, § 5 DDG) on every target.'
+    required: false
+    default: 'false'
+  json:
+    description: 'Set to "true" for machine-readable JSON output.'
+    required: false
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run zero-dependency impressum-check
+      shell: bash
+      env:
+        INPUT_TARGETS: ${{ inputs.targets }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_DETAILS: ${{ inputs.details }}
+        INPUT_JSON: ${{ inputs.json }}
+      run: |
+        FLAGS=()
+        if [ "$INPUT_STRICT" = "true" ]; then FLAGS+=(--strict); fi
+        if [ "$INPUT_DETAILS" = "true" ]; then FLAGS+=(--details); fi
+        if [ "$INPUT_JSON" = "true" ]; then FLAGS+=(--json); fi
+        # shellcheck disable=SC2086
+        node "${{ github.action_path }}/packages/impressum-check/bin/impressum-check.js" $INPUT_TARGETS "${FLAGS[@]}"

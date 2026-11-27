@@ -1,0 +1,38 @@
+{
+  "name": "german-lix-cli",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": "./bin/german-lix-cli.js",
+  "description": "Zero-dependency German readability & copy complexity CLI computing Björnsson LIX, Wiener Sachtextformel (WSTF-1), Amstad Flesch-DE, Schachtelsatz clauses, and Nominalstil density for CI/CD gates.",
+  "bin": {
+    "german-lix-cli": "./bin/german-lix-cli.js",
+    "lix-de": "./bin/german-lix-cli.js"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "action.yml"
+  ],
+  "keywords": [
+    "german",
+    "readability",
+    "lix",
+    "wiener-sachtextformel",
+    "flesch-amstad",
+    "localization",
+    "lqa",
+    "dach",
+    "cli"
+  ],
+  "homepage": "https://www.naturespen.com/tools/german-lix-calculator",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rage47/naturespen-dach-lint.git",
+    "directory": "packages/german-lix-cli"
+  },
+  "author": "Alex Rotar <alex@naturespen.com> (https://www.naturespen.com)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

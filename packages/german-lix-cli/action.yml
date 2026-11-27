@@ -1,0 +1,28 @@
+name: 'German LIX & WSTF-1 Readability Gate'
+description: 'Zero-dependency Björnsson LIX, Wiener Sachtextformel (WSTF-1), Amstad FRE, Nominalstil & Schachtelsatz CI gate.'
+author: 'Alex Rotar (NaturesPen)'
+inputs:
+  file:
+    description: 'Path to German text or Markdown file to score.'
+    required: true
+  max-lix:
+    description: 'Maximum allowed LIX score before failing CI (default 55).'
+    required: false
+    default: '55'
+  json:
+    description: 'Emit JSON output ("true" | "false").'
+    required: false
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run german-lix-cli
+      shell: bash
+      env:
+        INPUT_FILE: ${{ inputs.file }}
+        INPUT_MAX_LIX: ${{ inputs.max-lix }}
+        INPUT_JSON: ${{ inputs.json }}
+      run: |
+        FLAGS=(--max-lix "$INPUT_MAX_LIX")
+        if [ "$INPUT_JSON" = "true" ]; then FLAGS+=(--json); fi
+        node "${{ github.action_path }}/bin/german-lix-cli.js" "$INPUT_FILE" "${FLAGS[@]}"

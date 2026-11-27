@@ -1,0 +1,23 @@
+name: 'DIN 5008 German Typography Linter'
+description: 'Zero-dependency DIN 5008 linter checking percent spaces, trailing Euro order, units, abbreviations, and German quotes.'
+author: 'Alex Rotar (NaturesPen)'
+inputs:
+  file:
+    description: 'Path to German copy / Markdown / JSON file to check.'
+    required: true
+  json:
+    description: 'Emit JSON output ("true" | "false").'
+    required: false
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run din5008-lint
+      shell: bash
+      env:
+        INPUT_FILE: ${{ inputs.file }}
+        INPUT_JSON: ${{ inputs.json }}
+      run: |
+        FLAGS=()
+        if [ "$INPUT_JSON" = "true" ]; then FLAGS+=(--json); fi
+        node "${{ github.action_path }}/bin/din5008-lint.js" "$INPUT_FILE" "${FLAGS[@]}"

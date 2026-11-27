@@ -1,0 +1,36 @@
+{
+  "name": "hreflang-serp-lint",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": "./bin/hreflang-serp-lint.js",
+  "description": "Zero-dependency technical international SEO CLI validating Google.de title/meta pixel truncation (580px / 920px), hreflang x-default reciprocity, and canonical trailing-slash hygiene.",
+  "bin": {
+    "hreflang-serp-lint": "./bin/hreflang-serp-lint.js"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "action.yml"
+  ],
+  "keywords": [
+    "hreflang",
+    "seo",
+    "serp",
+    "google-de",
+    "i18n",
+    "canonical",
+    "localization",
+    "cli"
+  ],
+  "homepage": "https://www.naturespen.com/tools/dach-seo-snippet-checker",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rage47/naturespen-dach-lint.git",
+    "directory": "packages/hreflang-serp-lint"
+  },
+  "author": "Alex Rotar <alex@naturespen.com> (https://www.naturespen.com)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

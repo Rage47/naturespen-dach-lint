@@ -1,0 +1,21 @@
+name: CLI & GitHub Actions Self-Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-packages-and-actions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify all 5 CLI binaries & 6 composite GitHub Actions
+        run: node scripts/test-packages-and-actions.mjs

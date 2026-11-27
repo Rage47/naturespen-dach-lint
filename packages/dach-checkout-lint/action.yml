@@ -1,0 +1,29 @@
+name: 'DACH Checkout & Swiss German Linter'
+description: 'Zero-dependency linter checking § 312j BGB buy buttons, PAngV VAT/shipping notes, Sie/Du drift, Denglisch, and Swiss de-CH ß/ss.'
+author: 'Alex Rotar (NaturesPen)'
+inputs:
+  file:
+    description: 'Path to checkout copy / locale JSON / HTML file to audit.'
+    required: true
+  swiss:
+    description: 'Enable Swiss Standard German (de-CH ss instead of ß) checks.'
+    required: false
+    default: 'false'
+  json:
+    description: 'Emit JSON output ("true" | "false").'
+    required: false
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run dach-checkout-lint
+      shell: bash
+      env:
+        INPUT_FILE: ${{ inputs.file }}
+        INPUT_SWISS: ${{ inputs.swiss }}
+        INPUT_JSON: ${{ inputs.json }}
+      run: |
+        FLAGS=()
+        if [ "$INPUT_SWISS" = "true" ]; then FLAGS+=(--swiss); fi
+        if [ "$INPUT_JSON" = "true" ]; then FLAGS+=(--json); fi
+        node "${{ github.action_path }}/bin/dach-checkout-lint.js" "$INPUT_FILE" "${FLAGS[@]}"

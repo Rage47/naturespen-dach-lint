@@ -1,0 +1,41 @@
+{
+  "name": "impressum-check",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": "./bin/impressum-check.js",
+  "description": "Zero-dependency open-source German § 5 DDG Impressum, Datenschutz (DSGVO) & cookie-banner CI/CD checker for GitHub Actions and local builds.",
+  "bin": {
+    "impressum-check": "./bin/impressum-check.js"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "action.yml"
+  ],
+  "keywords": [
+    "impressum",
+    "impressum-check",
+    "impressum-checker",
+    "ddg",
+    "dsgvo",
+    "gdpr",
+    "github-action",
+    "german",
+    "dach",
+    "localization",
+    "lqa",
+    "cli",
+    "open-source"
+  ],
+  "homepage": "https://www.naturespen.com/tools/gdpr-impressum-qa",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rage47/naturespen-dach-lint.git",
+    "directory": "packages/impressum-check"
+  },
+  "author": "Alex Rotar <alex@naturespen.com> (https://www.naturespen.com)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
