@@ -1,5 +1,5 @@
 name: 'German Impressum & DSGVO Check (§ 5 DDG)'
-description: 'Zero-dependency open-source GitHub Action checking German Impressum (§ 5 DDG), Datenschutz (DSGVO), outdated § 5 TMG, and English cookie leaks.'
+description: 'Zero-dependency CI audit for URLs & local HTML: Impressum, Datenschutz, outdated § 5 TMG, and English cookie-banner leaks.'
 author: 'Alex Rotar (NaturesPen)'
 branding:
   icon: 'shield'
@@ -35,5 +35,5 @@ runs:
         if [ "$INPUT_STRICT" = "true" ]; then FLAGS+=(--strict); fi
         if [ "$INPUT_DETAILS" = "true" ]; then FLAGS+=(--details); fi
         if [ "$INPUT_JSON" = "true" ]; then FLAGS+=(--json); fi
-        # shellcheck disable=SC2086
-        node "${{ github.action_path }}/packages/impressum-check/bin/impressum-check.js" $INPUT_TARGETS "${FLAGS[@]}"
+        read -ra TARGETS <<< "$INPUT_TARGETS"
+        node "${{ github.action_path }}/packages/impressum-check/bin/impressum-check.js" "${TARGETS[@]}" "${FLAGS[@]}"
