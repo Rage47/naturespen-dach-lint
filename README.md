@@ -72,3 +72,11 @@ CI linters catch structural regressions—human native engineering fixes broken 
 ## License
 
 MIT © [Alex Rotar — NaturesPen](https://www.naturespen.com)
+
+<!-- NETWORK:START -->
+---
+
+### Part of the [funkaey.com Project Network](https://www.funkaey.com/projects)
+
+[TravelPear](https://github.com/Rage47/travelpear) · [FlipEye](https://flipeye.vercel.app) · [Nature's Pen](https://www.naturespen.com) · [NaturesPen DACH Lint](https://www.naturespen.com/ci-compliance) · [ChangePoints](https://cpweb-ebon.vercel.app) · [Chompy](https://chompy.de) · [WeeklyMark](https://store.funkaey.com)
+<!-- NETWORK:END -->
